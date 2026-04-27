@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda de Plantas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>Tienda de Plantas</h1>
+    <p>En esta página se muestran las plantas disponibles desde la API.</p>
+  </header>
+
+  <nav>
+    <a href="#productos">Productos</a>
+    <a href="#carrito">Carrito</a>
+  </nav>
+
+  <main>
+
+    <section id="productos">
+      <h2>Plantas disponibles</h2>
+
+      <p>Estos productos se cargan desde la API del backend.</p>
+
+      <div class="filtro">
+        <label for="filtroCategoria">Filtrar por categoría:</label>
+        <select id="filtroCategoria">
+          <option value="todas">Todas</option>
+        </select>
+      </div>
+
+      <div id="listaProductos" class="productos"></div>
+    </section>
+
+    <section id="carrito">
+      <h2>Carrito de compras</h2>
+
+      <p>Acá aparecen los productos que se van agregando al carrito.</p>
+
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Precio</th>
+              <th>Cantidad</th>
+              <th>Subtotal</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+
+          <tbody id="tablaCarrito"></tbody>
+        </table>
+      </div>
+
+      <p id="totalCarrito" class="total">Total: $0</p>
+
+      <button onclick="vaciarCarrito()">
+        Vaciar carrito
+      </button>
+
+      <button onclick="mostrarPago()">
+        Ir a pagar
+      </button>
+    </section>
+
+    <section id="pago" class="seccion-pago">
+      <h2>Datos de la compra</h2>
+
+      <p>Completá los datos para finalizar la compra.</p>
+
+      <form id="formPago">
+        <label for="nombreComprador">Nombre completo</label>
+        <input 
+          type="text" 
+          id="nombreComprador" 
+          placeholder="Ej: Juan Pérez"
+          required
+        >
+
+        <label for="emailComprador">Email</label>
+        <input 
+          type="email" 
+          id="emailComprador" 
+          placeholder="Ej: comprador@email.com"
+          required
+        >
+
+        <label for="direccionComprador">Dirección de entrega</label>
+        <input 
+          type="text" 
+          id="direccionComprador" 
+          placeholder="Ej: Calle 123"
+          required
+        >
+
+        <label for="metodoPago">Método de pago</label>
+        <select id="metodoPago" required>
+          <option value="">Seleccionar método</option>
+          <option value="Efectivo">Efectivo</option>
+          <option value="Transferencia">Transferencia</option>
+          <option value="Tarjeta">Tarjeta</option>
+        </select>
+
+        <div id="datosTransferencia" class="datos-transferencia">
+          <h3>Datos para transferencia</h3>
+
+          <div class="qr-simulado">
+            QR
+          </div>
+
+          <p><strong>Alias:</strong> vivero.plantas.mp</p>
+          <p><strong>CBU:</strong> 0000003100010000000001</p>
+          <p><strong>Titular:</strong> Tienda de Plantas</p>
+
+          <label for="comprobanteTransferencia">Número de comprobante</label>
+          <input 
+            type="text" 
+            id="comprobanteTransferencia" 
+            placeholder="Ej: 123456789"
+          >
+        </div>
+
+        <div id="datosTarjeta" class="datos-tarjeta">
+          <h3>Datos de la tarjeta</h3>
+
+          <label for="tipoTarjeta">Tipo de tarjeta</label>
+          <select id="tipoTarjeta">
+            <option value="">Seleccionar tipo</option>
+            <option value="Débito">Débito</option>
+            <option value="Crédito">Crédito</option>
+          </select>
+
+          <div id="cuotasTarjeta" class="cuotas-tarjeta">
+            <label for="cantidadCuotas">Cantidad de cuotas</label>
+            <select id="cantidadCuotas">
+              <option value="">Seleccionar cuotas</option>
+              <option value="1 cuota">1 cuota</option>
+              <option value="3 cuotas">3 cuotas</option>
+              <option value="6 cuotas">6 cuotas</option>
+              <option value="12 cuotas">12 cuotas</option>
+            </select>
+          </div>
+
+          <label for="nombreTarjeta">Nombre del titular</label>
+          <input 
+            type="text" 
+            id="nombreTarjeta" 
+            placeholder="Ej: Juan Pérez"
+          >
+
+          <label for="numeroTarjeta">Número de tarjeta</label>
+          <input 
+            type="text" 
+            id="numeroTarjeta" 
+            placeholder="Ej: 1234 5678 9012 3456"
+            maxlength="19"
+          >
+
+          <label for="vencimientoTarjeta">Vencimiento</label>
+          <input 
+            type="text" 
+            id="vencimientoTarjeta" 
+            placeholder="MM/AA"
+            maxlength="5"
+          >
+
+          <label for="codigoTarjeta">Código de seguridad</label>
+          <input 
+            type="text" 
+            id="codigoTarjeta" 
+            placeholder="Ej: 123"
+            maxlength="4"
+          >
+        </div>
+
+        <button type="submit">
+          Finalizar compra
+        </button>
+      </form>
+
+      <div id="mensajeCompra"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Proyecto de tienda conectado a API REST con MongoDB</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
